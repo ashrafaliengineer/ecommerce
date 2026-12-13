@@ -4,8 +4,8 @@ WORKDIR /app
 
 COPY ./requirements.txt ./requirements.txt
 
-RUN pip3 install --upgrade pip \
-    && pip3 install -r requirements.txt
+RUN python -m pip install --default-timeout=120 --retries=10 --upgrade pip \
+    && python -m pip install --default-timeout=120 --retries=10 -r requirements.txt
 
 COPY . .
 
