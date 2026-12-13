@@ -1,9 +1,10 @@
 name: Build and Push Docker Images
 
 on:
-  push:
-    branches:
-      - feature/enhancement
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - feature/enhancement
 
 jobs:
   build-and-push:
