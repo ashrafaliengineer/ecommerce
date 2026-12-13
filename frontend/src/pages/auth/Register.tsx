@@ -13,14 +13,14 @@ export default function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [message, setMessage] = useState("");
 
   //@ts-ignore
   const handleSubmit = async (e) => {
     e.preventDefault();
   
     if (password !== confirmPassword) {
-      // Handle password mismatch error
-      console.error('Passwords do not match');
+      setMessage("Passwords do not match");
       return;
     }
   
@@ -37,15 +37,14 @@ export default function Register() {
       });
   
       if (!response.ok) {
-        throw new Error('Registration failed');
+        const body = await response.json().catch(() => null);
+        throw new Error(body?.detail || "Registration failed");
       }
   
-      const data = await response.json();
-      // Handle successful registration
-      console.log('Registration successful', data);
+      await response.json();
+      setMessage("Registration successful");
     } catch (error) {
-      // Handle registration error
-      console.error('Registration error', error);
+      setMessage(error instanceof Error ? error.message : "Registration failed");
     }
   };
 
@@ -100,12 +99,16 @@ export default function Register() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
             />
+            {message && (
+              <Typography sx={{ mt: 2 }} role="alert">
+                {message}
+              </Typography>
+            )}
             <Button
               type="submit"
               fullWidth
               variant="contained"
               sx={{ mt: 3, mb: 2 }}
-              onSubmit={handleSubmit}
             >
               Register
             </Button>

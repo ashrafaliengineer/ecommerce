@@ -16,10 +16,10 @@ def read_product(product_slug: str):
 
 @product_router.post("/product/{product_slug}/cart")
 def add_product_to_cart(product_slug: str):
-    #Implement product/cart logic
-    return {"message": "Product added to cart", "product_id": product_id}
+    product = Product_Service.get_product(product_slug)
+    return {"message": "Product added to cart", "product_slug": product.slug}
 
 @product_router.post("/product/{product_slug}/review")
 def post_review_product(product_slug: str):
-    #Implement product/review logic
-    return {"message": "Review posted", "product_id": product_id}
+    product = Product_Service.get_product(product_slug)
+    return {"message": "Review posted", "product_slug": product.slug}

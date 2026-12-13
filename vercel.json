@@ -1,15 +1,12 @@
-{
-    "buildCommand": "npm run build",
-    "devCommand": "npm run dev",
-    "installCommand": "npm ci",
-    "builds": [
+  {
+    "framework": "create-react-app",
+    "installCommand": "npm --prefix frontend ci",
+    "buildCommand": "npm --prefix frontend run build",
+    "outputDirectory": "frontend/build",
+    "rewrites": [
       {
-        "src": "next.config.js",
-        "use": "@vercel/next",
-        "config": {
-          "distDir": "dist"
-        }
+        "source": "/(.*)",
+        "destination": "/index.html"
       }
-    ],
-    "runtime": "nodejs@18.x"
+    ]
   }

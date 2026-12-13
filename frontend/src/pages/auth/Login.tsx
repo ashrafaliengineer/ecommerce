@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { Typography, TextField, Button, Box, Container } from "@mui/material";
 import AuthPage from "./AuthPage";
-import qs from "qs";
+import { BACKEND_URL } from "../../constants";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
 
   //@ts-ignore
   const handleSubmit = async (e) => {
@@ -16,23 +17,22 @@ export default function Login() {
       credentials.append("username", email);
       credentials.append("password", password);
 
-      const response = await fetch("/token", {
+      const response = await fetch(`${BACKEND_URL}/token`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: credentials,
       });
 
       if (!response.ok) {
-        throw new Error("Login failed");
+        const body = await response.json().catch(() => null);
+        throw new Error(body?.detail || "Login failed");
       }
 
       const data = await response.json();
       localStorage.setItem("accessToken", data.access_token);
-      // Handle successful login
-      console.log("Login successful", data);
+      setMessage("Login successful");
     } catch (error) {
-      // Handle login error
-      console.error("Login error", error);
+      setMessage(error instanceof Error ? error.message : "Login failed");
     }
   };
 
@@ -75,6 +75,11 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+            {message && (
+              <Typography sx={{ mt: 2 }} role="alert">
+                {message}
+              </Typography>
+            )}
             <Button
               type="submit"
               fullWidth

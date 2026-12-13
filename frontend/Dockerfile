@@ -1,18 +1,20 @@
 # Fetching the latest node image on alpine linux
-FROM node:alpine AS builder
+FROM node:20-alpine AS builder
 
 # Accept REACT_APP_BACKEND_URL as a build-time argument
 ARG REACT_APP_BACKEND_URL
+ARG REACT_APP_AWS_S3_BASE_URL
 
 # Set it as an environment variable
 ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
+ENV REACT_APP_AWS_S3_BASE_URL=$REACT_APP_AWS_S3_BASE_URL
 ENV NODE_ENV production
 
 WORKDIR /app
 
 # Installing dependencies
 COPY ./package.json ./
-RUN npm install
+RUN npm ci
 
 # Copying all the files in our project
 COPY . .

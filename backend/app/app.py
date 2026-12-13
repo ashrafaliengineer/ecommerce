@@ -1,9 +1,11 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers.product_router import product_router
 from app.routers.cart_router import cart_router
 from app.routers.support_router import support_router
+from app.routers.auth_router import router as auth_router
 
 from app.db import create_tables
 from app.models.sqlalchemy import *
@@ -11,21 +13,15 @@ from app.models.sqlalchemy import *
 from fastapi_pagination import Page, add_pagination, paginate
 
 description = """
-Ecommerce  API 🔥
+Ashraf Store API.
 
-You will be able to:
-* **Fetch Products from the Database**
-* **Add Items to cart** (_not implemented_)
-* **Manage Orders** (_not implemented_)
-
-
+Provides product catalog, cart, support ticket, and user authentication operations.
 """
-app = FastAPI(title="E-Commerce API", description=description,
-              summary="The Backend to my E-Commerce Website",
+app = FastAPI(title="Ashraf Store API", description=description,
+              summary="The backend for Ashraf Store",
               contact={
-                  "name": "Julian Lechner",
-                  "url": "https://jlechner.com",
-                  "email": "julian@jlechner.com",
+                  "name": "Ashraf",
+                  "url": "https://github.com/ashrafaliengineer/ecommerce",
               },
               root_path="/api")
 
@@ -35,8 +31,8 @@ app = FastAPI(title="E-Commerce API", description=description,
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins, adjust in production
-    allow_credentials=True,
+    allow_origins=[origin.strip() for origin in os.getenv("CORS_ORIGINS", "http://localhost").split(",")],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -44,6 +40,7 @@ app.add_middleware(
 app.include_router(product_router)
 app.include_router(cart_router)
 app.include_router(support_router)
+app.include_router(auth_router)
 add_pagination(app)
 
 create_tables()

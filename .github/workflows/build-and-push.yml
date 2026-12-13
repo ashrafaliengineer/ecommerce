@@ -13,13 +13,13 @@ jobs:
         include:
           - context: backend
             dockerfile: backend/Dockerfile
-            image_name: julianlechner/ecommerce-backend
+            image_name: ashrafaliengineer/ecommerce-backend
           - context: frontend
             dockerfile: frontend/Dockerfile
-            image_name: julianlechner/ecommerce-frontend
+            image_name: ashrafaliengineer/ecommerce-frontend
           - context: nginx
             dockerfile: nginx/Dockerfile
-            image_name: julianlechner/ecommerce-nginx
+            image_name: ashrafaliengineer/ecommerce-nginx
 
     steps:
       - name: Checkout code

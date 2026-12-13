@@ -5,7 +5,6 @@ from app.schemas.product_schemas import ProductBase, ProductResponse, CategoryRe
 from app.db import get_db_session
 from fastapi import HTTPException
 from fastapi_pagination import Page, paginate
-from app import app
 import os
 from colorama import Fore
 
@@ -39,7 +38,7 @@ class Product_Service():
     # Get a list of all products
     def get_products(page: int = 0, limit: int = 10 ) -> List[Dict]:
         try:
-            products = db.query(Product).offset(page * limit).limit(10).all()
+            products = db.query(Product).offset(page * limit).limit(limit).all()
             return products
         except Exception as e:
             db.rollback()
@@ -57,7 +56,7 @@ class Product_Service():
 
     # Update a product
     def update_product(product_slug: str, product: ProductBase) -> Dict:
-        db_product = db.query(Product).get(product_slug)
+        db_product = db.query(Product).filter(Product.slug == product_slug).first()
         if db_product:
             update_data = product.dict(exclude_unset=True)
             for key, value in update_data.items():
@@ -69,7 +68,7 @@ class Product_Service():
 
     # Delete a product
     def delete_product(product_slug: str) -> bool:
-        db_product = db.query(Product).get(product_slug)
+        db_product = db.query(Product).filter(Product.slug == product_slug).first()
         if db_product:
             db.delete(db_product)
             db.commit()

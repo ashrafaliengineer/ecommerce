@@ -2,7 +2,8 @@ from fastapi import APIRouter, HTTPException, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 from datetime import timedelta
 
-from app.schemas.user_schemas import UserBase, UserCreate, UserUpdate, UserResponse, LoginRequest, ErrorResponse
+from app.schemas.user_schemas import UserCreate
+from app.schemas.user_schemas import LoginRequest
 from app.services.user_service import UserServices
 
 
@@ -13,7 +14,7 @@ router = APIRouter()
 @router.post("/register")
 async def register(user: UserCreate):
     try:
-        user_obj = await UserServices.register(user.dict())
+        user_obj = UserServices.register(user)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     return user_obj
@@ -21,7 +22,7 @@ async def register(user: UserCreate):
 # Login route
 @router.post("/token")
 async def login(form_data: OAuth2PasswordRequestForm = Depends()):
-    user = await UserServices.authenticate(form_data.username, form_data.password)
+    user = UserServices.authenticate(LoginRequest(email=form_data.username, password=form_data.password))
     if not user:
         raise HTTPException(status_code=400, detail="Incorrect email or password")
 

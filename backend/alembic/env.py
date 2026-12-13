@@ -14,6 +14,7 @@ config.set_section_option(section, "POSTGRES_USER", os.environ.get("POSTGRES_USE
 config.set_section_option(section, "POSTGRES_PASSWORD", os.environ.get("POSTGRES_PASSWORD"))
 config.set_section_option(section, "POSTGRES_DB", os.environ.get("POSTGRES_DB"))
 config.set_section_option(section, "POSTGRES_HOST", os.environ.get("POSTGRES_HOST"))
+config.set_section_option(section, "POSTGRES_PORT", os.environ.get("POSTGRES_PORT", "5432"))
 
 
 # Interpret the config file for Python logging.
@@ -25,8 +26,7 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-from app.models.sqlalchemy import models_arr
-target_metadata = models_arr
+target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
