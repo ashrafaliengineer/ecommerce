@@ -14,13 +14,13 @@ jobs:
         include:
           - context: backend
             dockerfile: backend/Dockerfile
-            image_name: ashrafaliengineer/ecommerce-backend
+            image_name: ashrook/ecommerce-backend
           - context: frontend
             dockerfile: frontend/Dockerfile
-            image_name: ashrafaliengineer/ecommerce-frontend
+            image_name: ashrook/ecommerce-frontend
           - context: nginx
             dockerfile: nginx/Dockerfile
-            image_name: ashrafaliengineer/ecommerce-nginx
+            image_name: ashrook/ecommerce-nginx
 
     steps:
       - name: Checkout code
@@ -51,7 +51,7 @@ jobs:
           push: true
           tags: ${{ matrix.image_name }}:latest
           platforms: linux/amd64, linux/arm64
-          cache-from: type=registry,ref=${{ matrix.image_name }}:cache
+          cache-from: type=registry,ref=${{ matrix.image_name }}:latest
           cache-to: type=inline,mode=max
 
       - name: Verify the images
